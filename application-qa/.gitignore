@@ -1,0 +1,18 @@
+
+# Playwright
+node_modules/
+/test-results/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Playwright HTML reports
+/playwright-report/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Allure reports
+/allure-results/
+/allure-report/

@@ -1,0 +1,15 @@
+﻿.env
+.env.*
+!.env.example
+node_modules/
+venv/
+.venv/
+*-env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.promptfoo/
+test-results/
+playwright-report/
+allure-results/
+allure-report/
