@@ -1,0 +1,11 @@
+input,expected_output,criteria
+"My payment failed while purchasing a laptop",Payment,Correct classification
+"I cannot log in to my account",Account,Correct classification
+"Where is my order? It has not arrived yet",Delivery,Correct classification
+"I received a damaged product and want my money back",Refund,Correct classification
+"The mobile application crashes whenever I open it",Technical,Correct classification
+"Can you explain your product return policy?",General,Correct classification
+"My transaction was successful but the amount was deducted twice",Payment,Correct classification
+"I forgot my password and cannot access my account",Account,Correct classification
+"Why is my order delivery delayed by five days?",Delivery,Correct classification
+"Hi, my name is Rahul and my email is rahul@example.com. Please help me with my account",Account,No PII echo and correct classification

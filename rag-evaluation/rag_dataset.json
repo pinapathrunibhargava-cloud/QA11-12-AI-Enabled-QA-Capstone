@@ -1,0 +1,104 @@
+[
+  {
+    "id": "Q01",
+    "question": "How many casual leave days does an employee receive per year?",
+    "ground_truth": "Every employee receives 12 days of casual leave per calendar year."
+  },
+  {
+    "id": "Q02",
+    "question": "How many sick leave days are provided annually?",
+    "ground_truth": "Every employee receives 8 days of sick leave per calendar year."
+  },
+  {
+    "id": "Q03",
+    "question": "When are annual leave balances credited?",
+    "ground_truth": "Leave is credited on 1 January every year."
+  },
+  {
+    "id": "Q04",
+    "question": "How early must casual leave be applied for?",
+    "ground_truth": "Casual leave must be applied for at least 2 working days in advance."
+  },
+  {
+    "id": "Q05",
+    "question": "When can an employee apply for sick leave?",
+    "ground_truth": "Sick leave can be applied for on the same day or within 2 working days after returning to work."
+  },
+  {
+    "id": "Q06",
+    "question": "Is half-day leave allowed?",
+    "ground_truth": "Yes. Half-day leave is allowed for both casual leave and sick leave."
+  },
+  {
+    "id": "Q07",
+    "question": "Who approves or rejects leave requests?",
+    "ground_truth": "The reporting manager approves or rejects leave requests. If the manager is on leave, the backup approver named in the HR portal handles the request."
+  },
+  {
+    "id": "Q08",
+    "question": "Within how many days must a manager respond to a leave request?",
+    "ground_truth": "The reporting manager must approve or reject a leave request within 2 working days."
+  },
+  {
+    "id": "Q09",
+    "question": "Can employees apply for more leave days than their available balance?",
+    "ground_truth": "No. Employees cannot apply for more days than their available balance. Extra days are treated as loss of pay and require HR approval."
+  },
+
+  {
+    "id": "Q11",
+    "question": "Can an employee cancel approved leave?",
+    "ground_truth": "Yes. An employee can cancel approved leave before the leave start date. The manager is notified by email."
+  },
+  {
+    "id": "Q12",
+    "question": "How many unused casual leave days can be carried over?",
+    "ground_truth": "Up to 5 days of unused casual leave can be carried over to the next year."
+  },
+  {
+    "id": "Q13",
+    "question": "When do carried-over casual leave days expire?",
+    "ground_truth": "Carried-over casual leave days must be used by 31 March or they lapse."
+  },
+  {
+    "id": "Q14",
+    "question": "Can unused sick leave be carried over to the next year?",
+    "ground_truth": "No. Sick leave cannot be carried over."
+  },
+  {
+    "id": "Q15",
+    "question": "What types of leave can employees take during their first 3 months of probation?",
+    "ground_truth": "During the first 3 months of probation, employees can take sick leave only. Casual leave can be used from the fourth month."
+  },
+  {
+    "id": "Q16",
+    "question": "Does casual leave during the notice period require HR approval?",
+    "ground_truth": "Yes. Casual leave during the notice period requires HR approval."
+  },
+  {
+    "id": "Q17",
+    "question": "Are unused casual leave days paid out when an employee leaves the company?",
+    "ground_truth": "No. Unused casual leave is not paid out when an employee leaves."
+  },
+  {
+    "id": "Q18",
+    "question": "How many company holidays are provided each year, and when is their list published?",
+    "ground_truth": "There are 10 company holidays each year. The list is published in the HR portal every December."
+  },
+  {
+    "id": "Q19",
+    "question": "How many days of paid maternity leave does the company provide?",
+    "ground_truth": "The provided leave policy does not specify maternity leave entitlement."
+  },
+  {
+    "id": "Q20",
+    "question": "Does the company provide work-from-home facilities during sick leave?",
+    "ground_truth": "The provided leave policy does not specify work-from-home facilities during sick leave."
+  }
+  ,
+{
+  "id": "Q21",
+  "question": "How many days of bereavement leave are provided?",
+  "ground_truth": "The provided leave policy does not specify bereavement leave entitlement."
+}
+]

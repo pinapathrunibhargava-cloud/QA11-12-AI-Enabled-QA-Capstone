@@ -1,0 +1,6 @@
+numpy>=2.0,<3
+ragas==0.4.4
+groq>=1.0
+openai>=1.0
+python-dotenv>=1.0
+sentence-transformers>=6.0

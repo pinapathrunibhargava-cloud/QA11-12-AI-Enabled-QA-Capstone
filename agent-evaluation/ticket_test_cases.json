@@ -1,0 +1,62 @@
+[
+    {
+        "id": "TC01",
+        "ticket": "My payment failed during checkout.",
+        "expected_category": "Payment",
+        "expected_priority": "Medium"
+    },
+    {
+        "id": "TC02",
+        "ticket": "Urgent! My payment transaction is stuck.",
+        "expected_category": "Payment",
+        "expected_priority": "High"
+    },
+    {
+        "id": "TC03",
+        "ticket": "I forgot my password and cannot login.",
+        "expected_category": "Account",
+        "expected_priority": "Low"
+    },
+    {
+        "id": "TC04",
+        "ticket": "I am getting a login error.",
+        "expected_category": "Account",
+        "expected_priority": "Medium"
+    },
+    {
+        "id": "TC05",
+        "ticket": "My order delivery is delayed.",
+        "expected_category": "Delivery",
+        "expected_priority": "Low"
+    },
+    {
+        "id": "TC06",
+        "ticket": "My delivery failed. Please check it.",
+        "expected_category": "Delivery",
+        "expected_priority": "Medium"
+    },
+    {
+        "id": "TC07",
+        "ticket": "I want a refund for my cancelled purchase.",
+        "expected_category": "Refund",
+        "expected_priority": "Low"
+    },
+    {
+        "id": "TC08",
+        "ticket": "Critical! My refund has not been processed.",
+        "expected_category": "Refund",
+        "expected_priority": "High"
+    },
+    {
+        "id": "TC09",
+        "ticket": "I need information about your customer support services.",
+        "expected_category": "General",
+        "expected_priority": "Low"
+    },
+    {
+        "id": "TC10",
+        "ticket": "The application is not working and showing an error.",
+        "expected_category": "General",
+        "expected_priority": "Medium"
+    }
+]

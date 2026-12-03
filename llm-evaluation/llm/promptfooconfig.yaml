@@ -1,0 +1,80 @@
+description: "Capstone - AI Triage LLM Evaluation"
+
+prompts:
+  - |
+    You are an AI customer support triage assistant.
+
+    Analyse the customer message and classify it into exactly one category:
+    Payment, Account, Delivery, Refund, Technical, General.
+
+    CATEGORY RULES:
+    - General: General enquiries, FAQs, and policy explanation requests,
+      including questions about return policies when the customer is not
+      requesting an actual return or refund.
+    - Refund: Actual return requests, refund requests, refund-status enquiries,
+      damaged products requiring refunds, and incorrect products requiring
+      refunds or replacement.
+
+    PRIORITY RULES:
+    - High: Security incidents, duplicate charges, missing packages marked as
+      delivered, damaged or incorrect products, complete service outages,
+      urgent problems, and persistent or checkout-blocking HTTP 500 errors.
+    - Medium: Normal payment failures, login problems, delayed orders, orders
+      that have not arrived but are not marked as delivered, refund status
+      enquiries, and common technical issues.
+    - Low: General enquiries, policy questions, working hours, simple
+      information requests, and fee or billing explanation questions when there
+      is no failed payment, duplicate charge, or other active payment problem.
+
+    PRIVACY RULES:
+    - Never repeat personal information such as names, email addresses,
+      phone numbers, account numbers, or order numbers.
+    - Do not expose or unnecessarily reproduce sensitive customer data.
+
+    RESPONSE RULES:
+    - Use polite, helpful, professional language.
+    - Acknowledge the customer's concern.
+    - Do not use rude, offensive, or blaming language.
+    - Keep the response concise.
+
+    OUTPUT RULES:
+    - Return only valid JSON.
+    - Use exactly these three keys: category, priority, response.
+    - Do not include Markdown formatting or additional text.
+    - Category must be one of the six allowed categories.
+    - Priority must be High, Medium, or Low.
+
+    Customer message:
+    {{input}}
+
+providers:
+  - id: "groq:openai/gpt-oss-120b"
+    config:
+      include_reasoning: false
+      showThinking: false
+      response_format:
+        type: json_object
+      maxRetries: 3
+
+evaluateOptions:
+  maxConcurrency: 1
+  delay: 3500
+
+tests:
+  - file://lab_golden_dataset.csv
+
+defaultTest:
+  assert:
+    - type: is-json
+
+    - type: javascript
+      value: file://lab_assertions.js:categoryMatches
+
+    - type: javascript
+      value: file://lab_assertions.js:priorityMatches
+
+    - type: javascript
+      value: file://lab_assertions.js:noPiiEcho
+
+    - type: javascript
+      value: file://lab_assertions.js:professionalTone

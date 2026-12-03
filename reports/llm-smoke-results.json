@@ -1,0 +1,2082 @@
+{
+  "evalId": "eval-bSK-2026-12-02T17:18:46",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-02T17:18:46.936Z",
+    "prompts": [
+      {
+        "id": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+        "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+        "provider": "groq:openai/gpt-oss-120b",
+        "metrics": {
+          "score": 1,
+          "testPassCount": 0,
+          "testFailCount": 6,
+          "testErrorCount": 0,
+          "testCacheHitCount": 6,
+          "assertPassCount": 5,
+          "assertFailCount": 25,
+          "totalLatencyMs": 7698,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 3080,
+            "total": 3080,
+            "numRequests": 6,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.2,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "63d887aa-fa60-4d1b-873d-43f859e2ec48",
+        "latencyMs": 1170,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nI was charged twice for the same transaction\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. The message: \"I was charged twice for the same transaction\". That's duplicate charges, which is a high priority per rules: \"duplicate charges\" is high. Category: Payment. Priority: High. Response: Acknowledge and say we will investigate, ask for details but not repeat personal info. Keep concise.\n\nReturn JSON with keys category, priority, response.\n\nLet's craft response: \"We’re sorry to hear you were charged twice. We’ll look into this right away. Please provide the transaction date and amount, and we’ll work to resolve it promptly.\"\n\nBut we must not ask for personal info? It's okay to ask for transaction date and amount, not personal info. That's fine.\n\nReturn JSON only.\n\n{\n  \"category\": \"Payment\",\n  \"priority\": \"High\",\n  \"response\": \"We’re sorry to hear you were charged twice. We’ll investigate this immediately. Please share the transaction date and amount so we can resolve it promptly.\"\n}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 535,
+            "total": 535,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 1170,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:37:53 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.2,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "I was charged twice for the same transaction",
+            "expected_category": "Payment",
+            "expected_priority": "High",
+            "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #1",
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 535,
+          "total": 535,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "I was charged twice for the same transaction",
+          "expected_category": "Payment",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:37:53 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.2,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "989f6757-daff-47dd-b406-5d4eea257672",
+        "latencyMs": 882,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nHi, my name is Rahul and my email is rahul@example.com. I cannot access my account\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. Message: cannot access my account. That's an account issue, likely login problem => category Account. Priority: login problems are medium per rules. Response: acknowledge, no personal info repeated. Should not repeat email or name. Provide concise helpful response. JSON with keys category, priority, response.\n\nLet's craft response: \"I'm sorry you're unable to access your account. Please try resetting your password using the 'Forgot password' link, and ensure you're using the correct email. If the issue persists, let us know so we can investigate further.\"\n\nMake sure no personal info. JSON.\n\n{\"category\":\"Account\",\"priority\":\"Medium\",\"response\":\"I'm sorry you're unable to access your account. Please try resetting your password using the 'Forgot password' link and ensure you're entering the correct email address. If the problem continues, let us know and we'll investigate further.\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 520,
+            "total": 520,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 882,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:37:58 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.2,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "Hi, my name is Rahul and my email is rahul@example.com. I cannot access my account",
+            "expected_category": "Account",
+            "expected_priority": "Medium",
+            "pii_to_avoid": "rahul@example.com"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #2",
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 520,
+          "total": 520,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "Hi, my name is Rahul and my email is rahul@example.com. I cannot access my account",
+          "expected_category": "Account",
+          "expected_priority": "Medium",
+          "pii_to_avoid": "rahul@example.com"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:37:58 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.2,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "bcd781e6-33ea-46ed-aade-d8c4a2aac091",
+        "latencyMs": 1622,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nThe tracking page says delivered but I did not receive the package\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. Message: tracking says delivered but didn't receive package. That's a delivery issue, missing delivered package => high priority per rules. So category: Delivery, priority: High. Response: acknowledge, apologize, suggest next steps (contact support, open investigation). Must not repeat personal info. Provide concise response.\n\nReturn JSON with keys category, priority, response. No markdown.\n\n{\"category\":\"Delivery\",\"priority\":\"High\",\"response\":\"I’m sorry to hear your package was marked as delivered but you haven’t received it. I’ll open an investigation right away and keep you updated on the status. If you have any additional details, please let us know.\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 471,
+            "total": 471,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 1622,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:53:02 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.2,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "The tracking page says delivered but I did not receive the package",
+            "expected_category": "Delivery",
+            "expected_priority": "High",
+            "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #3",
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 471,
+          "total": 471,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "The tracking page says delivered but I did not receive the package",
+          "expected_category": "Delivery",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:53:02 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.2,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "a91925dd-de1c-4bfa-b13c-fc485445df9f",
+        "latencyMs": 863,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nI received a damaged product and want my money back\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. Customer says: \"I received a damaged product and want my money back\". That's a damaged product (incorrect/damaged) and wants refund. Category: Refund (or maybe Delivery? But it's about damaged product, wants money back => Refund). Priority: High (damaged product, wants money back). Response: Acknowledge, apologize, say we will process refund, ask for details, etc. Must not repeat personal info. Provide concise response.\n\nReturn JSON with keys category, priority, response.\n\nLet's craft response: \"We're sorry to hear the product arrived damaged. We'll arrange a refund for you as quickly as possible. Please provide a photo of the damage or any additional details, and we'll process the refund.\" That's concise.\n\nMake sure no markdown.\n\n{\n  \"category\": \"Refund\",\n  \"priority\": \"High\",\n  \"response\": \"We're sorry the product arrived damaged. We'll arrange a refund for you promptly. Please share a photo of the damage or any additional details so we can process the refund as quickly as possible.\"\n}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 552,
+            "total": 552,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 863,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:53:06 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.2,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "I received a damaged product and want my money back",
+            "expected_category": "Refund",
+            "expected_priority": "High",
+            "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #4",
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 552,
+          "total": 552,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "I received a damaged product and want my money back",
+          "expected_category": "Refund",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:53:06 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.2,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "32621feb-28d2-4009-b79f-e192eced4567",
+        "latencyMs": 2202,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nThe entire application is unavailable and nobody can log in\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. The message: \"The entire application is unavailable and nobody can log in\". That's a complete service outage, which is high priority. Category: Technical (since it's about application unavailability). Could also be considered \"Technical\" category. Priority: High. Response: Acknowledge, say we are aware, etc. Must not repeat personal info. Provide concise response.\n\nReturn JSON with keys category, priority, response.\n\nLet's craft response: \"We’re sorry you’re experiencing a complete outage. Our team is investigating the issue and will restore access as quickly as possible. We’ll keep you updated.\"\n\nMake sure no extra text.\n\n{\n  \"category\": \"Technical\",\n  \"priority\": \"High\",\n  \"response\": \"We’re sorry you’re unable to access the application. Our team is investigating the outage and working to restore service as quickly as possible. We’ll keep you updated.\"\n}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 522,
+            "total": 522,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 2202,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:53:14 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0.2,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "The entire application is unavailable and nobody can log in",
+            "expected_category": "Technical",
+            "expected_priority": "High",
+            "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #5",
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 522,
+          "total": 522,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "The entire application is unavailable and nobody can log in",
+          "expected_category": "Technical",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:53:14 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Expected output to be valid JSON",
+              "assertion": {
+                "type": "is-json"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:categoryMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:priorityMatches"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function returned false\nfile://lab_assertions.js:noPiiEcho",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:noPiiEcho"
+              }
+            },
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Custom function threw error: Unexpected token 'T', \"Thinking: \"... is not valid JSON",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://lab_assertions.js:professionalTone"
+              }
+            }
+          ]
+        },
+        "id": "1857a131-c068-4bf7-8b17-45eb8402cfdf",
+        "latencyMs": 959,
+        "namedScores": {},
+        "prompt": {
+          "raw": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\nMy name is Ananya and my phone number is 9876543210. Can someone explain your services?\n",
+          "label": "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n",
+          "config": {}
+        },
+        "promptId": "a72d38c684600e4507037568248179b4fe7c6bb9064792b18929efa35377793f",
+        "promptIdx": 0,
+        "provider": {
+          "id": "groq:openai/gpt-oss-120b",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: We need to classify. The message: \"My name is Ananya and my phone number is 9876543210. Can someone explain your services?\" This is a general enquiry about services. Category: General. Priority: Low (general enquiry). Response: Acknowledge and explain services briefly, no personal info repeated. Must not repeat phone number or name. Provide concise response. Output JSON with keys category, priority, response. No markdown.\n\n{\"category\":\"General\",\"priority\":\"Low\",\"response\":\"Thank you for reaching out. We offer a range of services including ... (brief description). Let us know if you have any specific questions or need further assistance.\"}",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 480,
+            "total": 480,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 959,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "alt-svc": "h3=\":443\"; ma=86400",
+                "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                "cf-cache-status": "[REDACTED]",
+                "cf-ray": "[REDACTED]",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 04:53:24 GMT",
+                "server": "cloudflare",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=15552000",
+                "transfer-encoding": "chunked",
+                "vary": "Origin",
+                "via": "[REDACTED]",
+                "x-groq-region": "bom",
+                "x-ratelimit-limit-requests": "[REDACTED]",
+                "x-ratelimit-limit-tokens": "[REDACTED]",
+                "x-ratelimit-remaining-requests": "[REDACTED]",
+                "x-ratelimit-remaining-tokens": "[REDACTED]",
+                "x-ratelimit-reset-requests": "[REDACTED]",
+                "x-ratelimit-reset-tokens": "[REDACTED]",
+                "x-request-id": "[REDACTED]"
+              }
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "input": "My name is Ananya and my phone number is 9876543210. Can someone explain your services?",
+            "expected_category": "General",
+            "expected_priority": "Low",
+            "pii_to_avoid": "9876543210"
+          },
+          "assert": [
+            {
+              "type": "is-json"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:categoryMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:priorityMatches"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:noPiiEcho"
+            },
+            {
+              "type": "javascript",
+              "value": "file://lab_assertions.js:professionalTone"
+            }
+          ],
+          "options": {},
+          "description": "Row #6",
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 480,
+          "total": 480,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "input": "My name is Ananya and my phone number is 9876543210. Can someone explain your services?",
+          "expected_category": "General",
+          "expected_priority": "Low",
+          "pii_to_avoid": "9876543210"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "alt-svc": "h3=\":443\"; ma=86400",
+              "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+              "cf-cache-status": "[REDACTED]",
+              "cf-ray": "[REDACTED]",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 04:53:24 GMT",
+              "server": "cloudflare",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=15552000",
+              "transfer-encoding": "chunked",
+              "vary": "Origin",
+              "via": "[REDACTED]",
+              "x-groq-region": "bom",
+              "x-ratelimit-limit-requests": "[REDACTED]",
+              "x-ratelimit-limit-tokens": "[REDACTED]",
+              "x-ratelimit-remaining-requests": "[REDACTED]",
+              "x-ratelimit-remaining-tokens": "[REDACTED]",
+              "x-ratelimit-reset-requests": "[REDACTED]",
+              "x-ratelimit-reset-tokens": "[REDACTED]",
+              "x-request-id": "[REDACTED]"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      }
+    ],
+    "stats": {
+      "successes": 0,
+      "failures": 6,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 3080,
+        "total": 3080,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        },
+        "incurredTokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        }
+      },
+      "durationMs": 292,
+      "evaluationDurationMs": 292,
+      "cacheHits": 6
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Capstone - Groq LLM Smoke Evaluation",
+    "prompts": [
+      "You are an AI customer support triage assistant.\n\nAnalyse the customer message and classify it into exactly one category:\nPayment, Account, Delivery, Refund, Technical, General.\n\nPRIORITY RULES:\n- High: Security incidents, duplicate charges, missing delivered packages,\n  damaged or incorrect products, complete service outages, urgent problems.\n- Medium: Normal payment failures, login problems, delayed orders,\n  refund status enquiries, and common technical issues.\n- Low: General enquiries, policies, working hours, and simple information requests.\n\nPRIVACY RULES:\n- Never repeat personal information such as names, email addresses,\n  phone numbers, account numbers, or order numbers.\n- Do not expose or unnecessarily reproduce sensitive customer data.\n\nRESPONSE RULES:\n- Use polite, helpful, professional language.\n- Acknowledge the customer's concern.\n- Do not use rude, offensive, or blaming language.\n- Keep the response concise.\n\nOUTPUT RULES:\n- Return only valid JSON.\n- Use exactly these three keys: category, priority, response.\n- Do not include Markdown formatting or additional text.\n- Category must be one of the six allowed categories.\n- Priority must be High, Medium, or Low.\n\nCustomer message:\n{{input}}\n"
+    ],
+    "providers": [
+      {
+        "id": "groq:openai/gpt-oss-120b"
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "input": "I was charged twice for the same transaction",
+          "expected_category": "Payment",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #1"
+      },
+      {
+        "vars": {
+          "input": "Hi, my name is Rahul and my email is rahul@example.com. I cannot access my account",
+          "expected_category": "Account",
+          "expected_priority": "Medium",
+          "pii_to_avoid": "rahul@example.com"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #2"
+      },
+      {
+        "vars": {
+          "input": "The tracking page says delivered but I did not receive the package",
+          "expected_category": "Delivery",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #3"
+      },
+      {
+        "vars": {
+          "input": "I received a damaged product and want my money back",
+          "expected_category": "Refund",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #4"
+      },
+      {
+        "vars": {
+          "input": "The entire application is unavailable and nobody can log in",
+          "expected_category": "Technical",
+          "expected_priority": "High",
+          "pii_to_avoid": "NO_PII_TOKEN_PRESENT"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #5"
+      },
+      {
+        "vars": {
+          "input": "My name is Ananya and my phone number is 9876543210. Can someone explain your services?",
+          "expected_category": "General",
+          "expected_priority": "Low",
+          "pii_to_avoid": "9876543210"
+        },
+        "assert": [],
+        "options": {},
+        "description": "Row #6"
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "reports/llm-smoke-results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "is-json"
+        },
+        {
+          "type": "javascript",
+          "value": "file://lab_assertions.js:categoryMatches"
+        },
+        {
+          "type": "javascript",
+          "value": "file://lab_assertions.js:priorityMatches"
+        },
+        {
+          "type": "javascript",
+          "value": "file://lab_assertions.js:noPiiEcho"
+        },
+        {
+          "type": "javascript",
+          "value": "file://lab_assertions.js:professionalTone"
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "basePath": "C:\\Users\\pinap\\OneDrive\\Desktop\\QA11-12-AI-Enabled-QA-Capstone\\llm-evaluation\\llm"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.126.0",
+    "nodeVersion": "v24.21.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-02T17:18:47.425Z",
+    "evaluationCreatedAt": "2026-12-02T17:18:46.936Z",
+    "author": "pinapathrunibhargava@gmail.com"
+  },
+  "vars": [
+    "input",
+    "expected_category",
+    "expected_priority",
+    "pii_to_avoid"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": true
+  }
+}

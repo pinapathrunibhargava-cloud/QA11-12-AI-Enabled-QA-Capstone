@@ -1,0 +1,33 @@
+description: "Customer Support Ticket Classification Evaluation"
+
+prompts:
+  - |
+    Classify the following customer support message.
+
+    Customer message: {{input}}
+
+    Choose exactly one category:
+    Payment, Account, Delivery, Refund, Technical, General.
+
+    Return only valid JSON in this format:
+    {
+      "category": "Payment",
+      "priority": "Medium",
+      "response": "Your request has been received."
+    }
+
+providers:
+  - "file://provider.js"
+
+tests:
+  - file://golden_dataset.csv
+
+defaultTest:
+  assert:
+    - type: is-json
+
+    - type: contains
+      value: "{{expected_output}}"
+
+    - type: not-contains
+      value: "rahul@example.com"

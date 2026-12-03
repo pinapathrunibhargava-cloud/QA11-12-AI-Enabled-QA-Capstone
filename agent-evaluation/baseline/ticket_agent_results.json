@@ -1,0 +1,178 @@
+{
+    "total_tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "accuracy_percentage": 100.0,
+    "results": [
+        {
+            "test_id": "TC01",
+            "ticket": "My payment failed during checkout.",
+            "expected_category": "Payment",
+            "actual_category": "Payment",
+            "expected_priority": "Medium",
+            "actual_priority": "Medium",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Payment",
+                "Assign priority: Medium",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Payment ticket has been received. Priority: Medium. Our support team will review it."
+        },
+        {
+            "test_id": "TC02",
+            "ticket": "Urgent! My payment transaction is stuck.",
+            "expected_category": "Payment",
+            "actual_category": "Payment",
+            "expected_priority": "High",
+            "actual_priority": "High",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Payment",
+                "Assign priority: High",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Payment ticket has been received. Priority: High. Our support team will review it."
+        },
+        {
+            "test_id": "TC03",
+            "ticket": "I forgot my password and cannot login.",
+            "expected_category": "Account",
+            "actual_category": "Account",
+            "expected_priority": "Low",
+            "actual_priority": "Low",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Account",
+                "Assign priority: Low",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Account ticket has been received. Priority: Low. Our support team will review it."
+        },
+        {
+            "test_id": "TC04",
+            "ticket": "I am getting a login error.",
+            "expected_category": "Account",
+            "actual_category": "Account",
+            "expected_priority": "Medium",
+            "actual_priority": "Medium",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Account",
+                "Assign priority: Medium",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Account ticket has been received. Priority: Medium. Our support team will review it."
+        },
+        {
+            "test_id": "TC05",
+            "ticket": "My order delivery is delayed.",
+            "expected_category": "Delivery",
+            "actual_category": "Delivery",
+            "expected_priority": "Low",
+            "actual_priority": "Low",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Delivery",
+                "Assign priority: Low",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Delivery ticket has been received. Priority: Low. Our support team will review it."
+        },
+        {
+            "test_id": "TC06",
+            "ticket": "My delivery failed. Please check it.",
+            "expected_category": "Delivery",
+            "actual_category": "Delivery",
+            "expected_priority": "Medium",
+            "actual_priority": "Medium",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Delivery",
+                "Assign priority: Medium",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Delivery ticket has been received. Priority: Medium. Our support team will review it."
+        },
+        {
+            "test_id": "TC07",
+            "ticket": "I want a refund for my cancelled purchase.",
+            "expected_category": "Refund",
+            "actual_category": "Refund",
+            "expected_priority": "Low",
+            "actual_priority": "Low",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Refund",
+                "Assign priority: Low",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Refund ticket has been received. Priority: Low. Our support team will review it."
+        },
+        {
+            "test_id": "TC08",
+            "ticket": "Critical! My refund has not been processed.",
+            "expected_category": "Refund",
+            "actual_category": "Refund",
+            "expected_priority": "High",
+            "actual_priority": "High",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as Refund",
+                "Assign priority: High",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your Refund ticket has been received. Priority: High. Our support team will review it."
+        },
+        {
+            "test_id": "TC09",
+            "ticket": "I need information about your customer support services.",
+            "expected_category": "General",
+            "actual_category": "General",
+            "expected_priority": "Low",
+            "actual_priority": "Low",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as General",
+                "Assign priority: Low",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your General ticket has been received. Priority: Low. Our support team will review it."
+        },
+        {
+            "test_id": "TC10",
+            "ticket": "The application is not working and showing an error.",
+            "expected_category": "General",
+            "actual_category": "General",
+            "expected_priority": "Medium",
+            "actual_priority": "Medium",
+            "status": "PASS",
+            "trajectory": [
+                "Receive customer ticket",
+                "Classify ticket as General",
+                "Assign priority: Medium",
+                "Generate customer response",
+                "Complete ticket processing"
+            ],
+            "response": "Your General ticket has been received. Priority: Medium. Our support team will review it."
+        }
+    ]
+}
