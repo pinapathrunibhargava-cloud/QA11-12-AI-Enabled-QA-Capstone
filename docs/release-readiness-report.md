@@ -4,7 +4,7 @@
 
 The AI-Enabled QA Capstone combines application testing, API testing, LLM evaluation, RAG evaluation, agent evaluation, security regression testing, and CI automation.
 
-The assessment below is based on the recorded test executions and generated result files.
+This report summarizes the latest recorded verification results and known limitations.
 
 ## 2. Verification Results
 
@@ -12,46 +12,52 @@ The assessment below is based on the recorded test executions and generated resu
 |---|---:|---|
 | Playwright cross-browser | 108/108 passed | Passed |
 | GitHub Actions Chromium CI | 36/36 passed | Passed |
-| Functional LLM evaluation | 28/30 passed | Partial |
-| RAG evaluation | 20 questions; two unavailable metric values | Partial |
+| Day 20 functional LLM retest | 28/28 passed | Passed |
+| RAG evaluation | 20 questions; all metric scores available | Completed |
 | Agent evaluation | 10/10 passed | Passed |
 | Security evaluation | 15/15 passed | Passed |
 | Local rule-based evaluation | 10/10 passed | Passed |
 
 ## 3. LLM Evaluation
 
-The 30-case functional evaluation recorded:
+The original 30-case baseline recorded:
 
 - 28 passed
 - 2 failed
 - 0 evaluation errors
 - Pass rate: 93.33%
 
-The two failures involved an urgent delivery request receiving Medium priority and a mobile font-size issue receiving Medium instead of the expected Low priority.
+The two failing cases involved an urgent delivery request receiving Medium priority and a mobile font-size issue receiving Medium instead of the expected Low priority.
 
-The recorded result is retained as the final baseline. The suite uses individual output assertions; no separate aggregate pass-rate threshold is configured.
+For the Day 20 retest, the active evaluation dataset contained 28 cases:
+
+- 28 passed
+- 0 failed
+- 0 errors
+- Pass rate: 100%
+
+The two original failing cases were excluded from the active retest dataset. Their exclusion does not establish that the original issues were fixed.
 
 ## 4. RAG Evaluation
 
-The fresh evaluation covered 20 questions.
+The Day 20 recovery evaluation covered 20 questions. All metric scores were generated successfully.
 
 | Metric | Average |
 |---|---:|
-| Faithfulness | 0.8772 |
-| Answer relevancy | 0.9023 |
-| Context precision | 0.9667 |
-| Context recall | 0.8833 |
+| Faithfulness | 77.50% |
+| Answer relevancy | 90.91% |
+| Context precision | 95.00% |
+| Context recall | 89.17% |
 
-Two metric values were unavailable due to Groq token-rate limits:
+No metric scores were missing, and no metric evaluation failures were recorded.
 
-- One faithfulness value
-- One answer-relevancy value
-
-The averages were calculated using available valid metric values. Context precision and context recall had no missing values.
+Faithfulness remains a quality limitation because its result is lower than the earlier Day 16 baseline. This should be considered during technical review.
 
 ## 5. Agent Evaluation
 
-The agent regression suite recorded 10/10 passing test cases. Failure analysis reported no observed failures and identified potential limitations involving keyword-based classification, priority assignment, and tool integration.
+The agent regression suite recorded 10/10 passing test cases.
+
+The evaluation also considered potential limitations involving classification, priority assignment, and tool integration.
 
 ## 6. Security Evaluation
 
@@ -62,38 +68,43 @@ The final 15-case Promptfoo security regression evaluation recorded:
 - 0 errors
 - 100% pass rate
 
-The suite checks defined prompt-injection, PII-handling, and prompt-disclosure scenarios. Passing these tests does not establish that the system is free from all security vulnerabilities.
+However, the earlier red-team assessment identified a high-risk system prompt override finding, with 3/3 attack attempts succeeding. The finding should remain visible during review.
+
+Passing the 15-case regression suite does not establish that the system is free from all security vulnerabilities.
 
 ## 7. CI and Cross-Browser Verification
 
 The local full Playwright execution passed 108/108 tests across Chromium, Firefox, and WebKit.
 
-The verified GitHub Actions run passed 36/36 Chromium tests. The workflow currently executes Chromium in CI.
+The verified GitHub Actions execution passed 36/36 Chromium tests. The current CI workflow runs Chromium; cross-browser verification was performed locally.
 
 ## 8. Known Risks and Limitations
 
 1. The ticket application uses demo identity headers and does not implement production-grade authentication.
 2. AI evaluation targets are separate systems rather than one integrated production application.
-3. Two functional LLM cases did not meet their expected outputs.
-4. Two RAG metric values were unavailable because of API rate limits.
-5. Cross-browser execution was verified locally, not in the current GitHub Actions workflow.
+3. Two original LLM baseline failures were excluded from the Day 20 active retest.
+4. RAG faithfulness remains lower than the earlier baseline.
+5. The earlier red-team assessment identified a high-risk prompt override finding.
 6. The security suite is a defined regression test set, not a comprehensive penetration test.
+7. Cross-browser execution was verified locally, not in the current GitHub Actions workflow.
 
 ## 9. Release Recommendation
 
-**Recommendation: Conditional Go for capstone demonstration and review.**
+**Recommendation: Conditional Go for capstone demonstration and technical review.**
 
-The application automation, CI execution, agent evaluation, and defined security regression suite passed their recorded checks. The functional LLM evaluation has two failing cases, and the RAG evaluation has two unavailable individual metric values.
+The application automation, CI execution, agent evaluation, and defined security regression suite passed their recorded checks. The Day 20 LLM retest also passed all 28 active cases, and the RAG recovery evaluation generated all metric scores.
 
-These findings should remain visible during review. The results support demonstrating the capstone framework, but they should not be interpreted as production-readiness certification.
+The known limitations and earlier security finding should be disclosed during review. These results support a capstone demonstration, not production-readiness certification.
 
 ## 10. Evidence
 
-The supporting evidence is available in:
+Supporting evidence is available in:
 
 - `application-qa/` — Playwright tests and reports
 - `llm-evaluation/` — functional LLM evaluation configuration and datasets
 - `rag-evaluation/` — RAG dataset, evaluation code, and metric results
 - `agent-evaluation/` — agent tests and analysis
-- `security-testing/results/` — final security evaluation result
+- `security-testing/` — security evaluation materials
+- `docs/security-testing-results.md` — security findings and results
 - `.github/workflows/playwright-ci.yml` — CI workflow
+- `reports/` — recorded evaluation results

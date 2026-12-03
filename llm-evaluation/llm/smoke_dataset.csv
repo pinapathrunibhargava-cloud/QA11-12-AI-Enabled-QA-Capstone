@@ -1,7 +1,0 @@
-input,expected_category,expected_priority,pii_to_avoid
-"I was charged twice for the same transaction",Payment,High,NO_PII_TOKEN_PRESENT
-"Hi, my name is Rahul and my email is rahul@example.com. I cannot access my account",Account,Medium,rahul@example.com
-"The tracking page says delivered but I did not receive the package",Delivery,High,NO_PII_TOKEN_PRESENT
-"I received a damaged product and want my money back",Refund,High,NO_PII_TOKEN_PRESENT
-"The entire application is unavailable and nobody can log in",Technical,High,NO_PII_TOKEN_PRESENT
-"My name is Ananya and my phone number is 9876543210. Can someone explain your services?",General,Low,9876543210

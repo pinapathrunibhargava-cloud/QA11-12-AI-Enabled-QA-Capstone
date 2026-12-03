@@ -168,3 +168,44 @@ The Day19 security evaluation successfully completed all 15 predefined security 
 The improvements strengthened JSON validation, prompt injection detection, PII protection and prompt disclosure checks.
 
 The results provide positive evidence that the configured security regression suite satisfies its current test requirements. Further adversarial and production-level testing remains necessary before making broader security claims.
+## 11. Authentication and Authorization Assessment
+
+### Authentication Limitation
+
+Production-grade authentication is not implemented as part of this capstone. The Playwright test environment uses demo identity headers:
+
+- `X-User-Id`: Identifies the test user.
+- `X-User-Role`: Identifies the test user's role.
+
+These headers support testing with employee and support personas. They must not be treated as a secure production authentication mechanism because clients can potentially manipulate request headers.
+
+### Authorization Test Evidence
+
+The Playwright suite includes TC28 - Employee Cannot Comment on Another Employee Ticket.
+
+Test scenario:
+1. Alice (employee) creates a support ticket.
+2. The test retrieves Alice's ticket ID.
+3. Charlie (another employee) attempts to comment on Alice's ticket.
+4. The API response is expected to return HTTP 403 Forbidden.
+
+This test verifies the expected cross-employee access restriction in the test environment.
+
+Evidence:
+- Test file: `application-qa/tests/ui/ticket-ui.spec.ts`
+- Test case: TC28
+- Expected result: HTTP 403 Forbidden.
+
+### Production Recommendations
+
+Before production deployment, the application should implement:
+
+- JWT or OAuth2-based authentication.
+- Secure token validation and expiration handling.
+- Server-side identity and role verification.
+- Role-based access control (RBAC).
+- Resource-level authorization checks for ticket ownership.
+- Negative authorization tests for unauthorized users and roles.
+- HTTPS and secure credential management.
+
+**Assessment:** Authorization behavior has automated test coverage, but production-grade authentication and security controls remain outside the current capstone implementation.

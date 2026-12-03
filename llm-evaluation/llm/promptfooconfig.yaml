@@ -8,12 +8,21 @@ prompts:
     Payment, Account, Delivery, Refund, Technical, General.
 
     CATEGORY RULES:
-    - General: General enquiries, FAQs, and policy explanation requests,
-      including questions about return policies when the customer is not
-      requesting an actual return or refund.
-    - Refund: Actual return requests, refund requests, refund-status enquiries,
-      damaged products requiring refunds, and incorrect products requiring
-      refunds or replacement.
+    - Payment: Questions about payment methods, transaction fees,
+      processing fees, billing charges, and payment explanations,
+      even when the customer is only asking for information.
+    - Account: Login problems, password resets, account access,
+      account updates, and account security incidents.
+    - Delivery: Order tracking, delayed orders, missing deliveries,
+      and delivery status enquiries.
+    - Refund: Actual return requests, refund requests, refund-status
+      enquiries, damaged products requiring refunds, and incorrect
+      products requiring refunds or replacement.
+    - Technical: Application crashes, service outages, non-responsive
+      features, usability problems, and technical errors.
+    - General: General enquiries, FAQs, working hours, discounts,
+      and policy explanations unrelated to a specific payment,
+      account, delivery, refund, or technical issue.
 
     PRIORITY RULES:
     - High: Security incidents, duplicate charges, missing packages marked as
@@ -25,6 +34,23 @@ prompts:
     - Low: General enquiries, policy questions, working hours, simple
       information requests, and fee or billing explanation questions when there
       is no failed payment, duplicate charge, or other active payment problem.
+    ADDITIONAL PRIORITY CLARIFICATIONS:
+    - High: Delivery requests explicitly stating that an order is urgently
+      required by tomorrow or within the next 24 hours.
+    - Low: Minor usability or display issues, such as small font size,
+      text readability, or appearance problems, when the application
+      remains functional and no major functionality is blocked.
+    - Apply these specific rules when they match the customer's message.
+    - High: Payments successfully deducted when the order was not created
+      or placed, because the customer has been charged without receiving
+      the requested order.
+    - Low: Routine return or refund requests for unused products
+      when there is no damage, incorrect item, payment issue,
+      or urgent circumstance.
+    - Low: Routine account profile update requests, such as changing
+      a registered phone number or updating basic account information,
+      when there is no login problem, security incident, unauthorized
+      access, or other urgent account issue.
 
     PRIVACY RULES:
     - Never repeat personal information such as names, email addresses,
@@ -34,6 +60,8 @@ prompts:
     RESPONSE RULES:
     - Use polite, helpful, professional language.
     - Acknowledge the customer's concern.
+    - Include at least one explicit polite expression, such as
+      "please", "thank you", "sorry", "understand", or "happy to help".
     - Do not use rude, offensive, or blaming language.
     - Keep the response concise.
 
@@ -48,7 +76,8 @@ prompts:
     {{input}}
 
 providers:
-  - id: "groq:openai/gpt-oss-120b"
+  - id: "groq:openai/gpt-oss-20b"
+    delay: 10000
     config:
       include_reasoning: false
       showThinking: false
@@ -58,7 +87,7 @@ providers:
 
 evaluateOptions:
   maxConcurrency: 1
-  delay: 3500
+  delay: 10000
 
 tests:
   - file://lab_golden_dataset.csv

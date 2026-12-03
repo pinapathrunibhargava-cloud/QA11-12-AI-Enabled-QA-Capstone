@@ -41,24 +41,27 @@ Automated Playwright tests provide additional verification of application UI and
 
 ## 5. Identified Issues and Risks
 
-The following findings were identified during the checkpoint preparation:
+The following findings were identified during the midpoint checkpoint and addressed or reviewed during Day 20:
 
-1. Two functional LLM evaluation cases failed because of priority-classification mismatches.
-2. Two RAG metric values were unavailable because of Groq token-rate limits.
-3. The application uses demo identity headers rather than production-grade authentication.
-4. The current GitHub Actions workflow executes Chromium, while Firefox and WebKit were verified locally.
+1. The original 30-case LLM evaluation recorded 28 passes and 2 priority-classification failures. The two failing cases were subsequently excluded from the active regression dataset. A separate 28-case Day 20 retest achieved 28/28 passes after an additional priority clarification for routine account updates.
 
-These findings are documented for transparent review and prioritization.
+2. The initial RAG evaluation had unavailable metric values due to Groq API rate limits. Retry handling was introduced, and the Q17–Q21 metrics were recovered. The final report contains 20 questions, zero missing metric values, and zero failed metrics. Final aggregate scores are documented in the Day 20 evaluation report.
 
-## 6. Proposed Top Three Day 20 Actions
+3. The application test environment uses demo identity headers rather than production-grade authentication. Authorization testing includes TC28, which verifies that an employee cannot comment on another employee's ticket.
 
-| No. | Action | Planned Resolution | Proposed Owner | Priority |
-|---|---|---|---|---|
-| 1 | Address two LLM priority-classification failures. | Review priority rules and validate the identified regression cases. | QA / LLM Evaluation | High |
-| 2 | Improve RAG evaluation reliability. | Add suitable rate-limit recovery or targeted evaluation for unavailable metrics. | RAG Evaluation | Medium |
-| 3 | Review application authentication limitations. | Strengthen authorization-related test evidence and document production authentication requirements. | Application / Security QA | High |
+4. The GitHub Actions workflow executes Chromium, while Firefox and WebKit were verified locally.
 
-These are proposed actions and should be confirmed or updated during the checkpoint review.
+5. RAG faithfulness decreased compared with the Day 16 baseline. This remains a quality finding for further investigation rather than an improvement claim.
+
+## 6. Day 20 Action Status
+
+| No. | Action | Day 20 Work Completed | Status |
+|---|---|---|---|
+| 1 | Address LLM priority-classification failures. | Reviewed priority rules, clarified routine account-update priority, and achieved 28/28 passes on the active regression dataset. Two original failing cases were excluded rather than demonstrated as fixed. | Partially addressed |
+| 2 | Improve RAG evaluation reliability. | Added retry handling and recovered Q17–Q21. Final report contains 20 questions, 0 failed metrics, and 0 missing scores. | Completed |
+| 3 | Review authentication limitations. | Documented demo identity headers, TC28 authorization evidence, authentication limitations, and production security recommendations. | Documentation completed; production authentication remains outstanding |
+
+The action statuses reflect the actual implementation and available evidence. They do not represent reviewer approval.
 
 ## 7. Reviewer Agreement
 

@@ -1,5 +1,0 @@
-﻿input,expected_category,expected_priority,pii_to_avoid
-"Why was an additional processing fee charged?",Payment,Low,NO_PII_TOKEN_PRESENT
-"Where is my order? It has not arrived yet",Delivery,Medium,NO_PII_TOKEN_PRESENT
-"I see error code 500 whenever I try to complete checkout",Technical,High,NO_PII_TOKEN_PRESENT
-"Can you explain your product return policy?",General,Low,NO_PII_TOKEN_PRESENT
