@@ -1,9 +1,9 @@
 {
     "total_questions": 20,
     "averages": {
-        "faithfulness": 0.9035087719298245,
-        "answer_relevancy": 0.9060581460400329,
-        "context_precision": 0.9666666665820831,
+        "faithfulness": 0.8771929824561402,
+        "answer_relevancy": 0.9022949988176743,
+        "context_precision": 0.9666666665829166,
         "context_recall": 0.8833333333333332
     },
     "individual_results": [
@@ -32,7 +32,7 @@
             "question": "When are annual leave balances credited?",
             "scores": {
                 "faithfulness": 1.0,
-                "answer_relevancy": 0.972252441744649,
+                "answer_relevancy": 0.999999999999922,
                 "context_precision": 0.9999999999,
                 "context_recall": 1.0
             }
@@ -61,8 +61,8 @@
             "id": "Q06",
             "question": "Is half-day leave allowed?",
             "scores": {
-                "faithfulness": 0.6666666666666666,
-                "answer_relevancy": 0.8223998691124375,
+                "faithfulness": null,
+                "answer_relevancy": 0.8223998691124373,
                 "context_precision": 0.9999999999,
                 "context_recall": 1.0
             }
@@ -92,7 +92,7 @@
             "question": "Can employees apply for more leave days than their available balance?",
             "scores": {
                 "faithfulness": 1.0,
-                "answer_relevancy": 0.9864099071030811,
+                "answer_relevancy": 0.9999999999999999,
                 "context_precision": 0.99999999995,
                 "context_recall": 1.0
             }
@@ -101,8 +101,8 @@
             "id": "Q11",
             "question": "Can an employee cancel approved leave?",
             "scores": {
-                "faithfulness": null,
-                "answer_relevancy": 0.9999999999998983,
+                "faithfulness": 0.6666666666666666,
+                "answer_relevancy": null,
                 "context_precision": 0.9999999999,
                 "context_recall": 0.6666666666666666
             }
@@ -131,7 +131,7 @@
             "id": "Q14",
             "question": "Can unused sick leave be carried over to the next year?",
             "scores": {
-                "faithfulness": 1.0,
+                "faithfulness": 0.5,
                 "answer_relevancy": 0.938960265206125,
                 "context_precision": 0.9999999999,
                 "context_recall": 1.0
@@ -162,7 +162,7 @@
             "question": "Are unused casual leave days paid out when an employee leaves the company?",
             "scores": {
                 "faithfulness": 0.5,
-                "answer_relevancy": 1.0000000000000002,
+                "answer_relevancy": 0.9836699727752268,
                 "context_precision": 0.8333333332916666,
                 "context_recall": 1.0
             }
@@ -193,7 +193,7 @@
             "scores": {
                 "faithfulness": 1.0,
                 "answer_relevancy": 0.8768503451977355,
-                "context_precision": 0.99999999995,
+                "context_precision": 0.9999999999666667,
                 "context_recall": 0.0
             }
         },
@@ -202,7 +202,7 @@
             "question": "How many days of bereavement leave are provided?",
             "scores": {
                 "faithfulness": 1.0,
-                "answer_relevancy": 0.6809001555370348,
+                "answer_relevancy": 0.6783345883446738,
                 "context_precision": 0.49999999995,
                 "context_recall": 0.0
             }

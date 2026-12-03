@@ -32,7 +32,7 @@ groq_client = AsyncOpenAI(
 # Initialize modern RAGAS evaluator LLM
 evaluator_llm = llm_factory(
     "openai/gpt-oss-20b",
-    provider="groq",
+    provider="openai",
     client=groq_client
 )
 
